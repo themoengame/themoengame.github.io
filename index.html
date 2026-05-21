@@ -1,650 +1,319 @@
 <!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>DigitalForge | Solusi Software Website, Android & Windows</title>
-    <!-- Google Fonts & Font Awesome -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
 
-        body {
-            font-family: 'Inter', sans-serif;
-            background: #fefeff;
-            color: #1A1F2E;
-            line-height: 1.5;
-            scroll-behavior: smooth;
+<html class="light" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Carbon Dev Agency - Solusi Software Enterprise</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-container": "#044317",
+                        "on-surface": "#161616",
+                        "surface": "#ffffff",
+                        "on-surface-variant": "#525252",
+                        "surface-container-high": "#e0e0e0",
+                        "on-primary-fixed-variant": "#0043ce",
+                        "tertiary": "#198038",
+                        "error-container": "#fff1f1",
+                        "error": "#da1e28",
+                        "primary": "#0f62fe",
+                        "on-tertiary": "#ffffff",
+                        "background": "#ffffff",
+                        "surface-container": "#f4f4f4",
+                        "primary-container": "#d0e2ff",
+                        "on-secondary-fixed": "#161616",
+                        "on-secondary-container": "#525252",
+                        "secondary-container": "#e0e0e0",
+                        "secondary": "#6f6f6f",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-on-surface": "#f4f4f4",
+                        "secondary-fixed": "#e0e0e0",
+                        "outline": "#8d8d8d",
+                        "tertiary-fixed": "#a7f0ba",
+                        "on-tertiary-fixed": "#022d0d",
+                        "surface-tint": "#0f62fe",
+                        "on-primary-fixed": "#001d6c",
+                        "primary-fixed": "#d0e2ff",
+                        "surface-variant": "#f4f4f4",
+                        "on-error-container": "#750e13",
+                        "on-error": "#ffffff",
+                        "inverse-surface": "#393939",
+                        "on-background": "#161616",
+                        "surface-container-low": "#f4f4f4",
+                        "outline-variant": "#e0e0e0",
+                        "primary-fixed-dim": "#78a9ff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed-dim": "#c6c6c6",
+                        "on-secondary-fixed-variant": "#525252",
+                        "inverse-primary": "#78a9ff",
+                        "tertiary-container": "#a7f0ba",
+                        "surface-container-highest": "#c6c6c6",
+                        "on-tertiary-fixed-variant": "#044317",
+                        "surface-dim": "#e0e0e0",
+                        "surface-bright": "#ffffff",
+                        "on-primary-container": "#161616",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#42be65"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["IBM Plex Sans"],
+                        "display": ["IBM Plex Sans"],
+                        "body": ["IBM Plex Sans"],
+                        "label": ["IBM Plex Sans"]
+                    }
+                }
+            }
         }
-
-        .container {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 32px;
+    </script>
+<style>
+        body { font-family: 'IBM Plex Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
-
-        /* header / navbar */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 0;
-            flex-wrap: wrap;
-            gap: 20px;
-        }
-
-        .logo {
-            font-size: 28px;
-            font-weight: 800;
-            background: linear-gradient(135deg, #1E3C72, #2A5298);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -0.5px;
-        }
-
-        .logo span {
-            background: none;
-            color: #2A5298;
-            font-weight: 700;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-weight: 500;
-            color: #2c3e66;
-            transition: 0.2s;
-        }
-
-        .nav-links a:hover {
-            color: #1e4a8a;
-        }
-
-        .btn-outline {
-            border: 1.5px solid #2A5298;
-            background: transparent;
-            padding: 10px 22px;
-            border-radius: 40px;
-            font-weight: 600;
-            color: #2A5298;
-            cursor: pointer;
-            transition: 0.25s;
-        }
-
-        .btn-outline:hover {
-            background: #2A5298;
-            color: white;
-        }
-
-        .btn-primary {
-            background: #1E3C72;
-            border: none;
-            padding: 12px 28px;
-            border-radius: 40px;
-            font-weight: 600;
-            color: white;
-            cursor: pointer;
-            transition: 0.25s;
-            box-shadow: 0 8px 20px rgba(30,60,114,0.2);
-        }
-
-        .btn-primary:hover {
-            background: #0f2c50;
-            transform: translateY(-2px);
-        }
-
-        /* hero section */
-        .hero {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 48px;
-            padding: 50px 0 70px;
-        }
-
-        .hero-content {
-            flex: 1.2;
-        }
-
-        .hero-badge {
-            background: #e9eff9;
-            display: inline-block;
-            padding: 6px 16px;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: #1E3C72;
-            margin-bottom: 20px;
-        }
-
-        .hero-content h1 {
-            font-size: 3.2rem;
-            font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -1px;
-            background: linear-gradient(135deg, #1E2A3E, #1F4A8A);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            margin-bottom: 20px;
-        }
-
-        .hero-content p {
-            font-size: 1.2rem;
-            color: #2c3e66;
-            margin-bottom: 32px;
-            max-width: 550px;
-        }
-
-        .hero-stats {
-            display: flex;
-            gap: 32px;
-            margin-top: 20px;
-        }
-
-        .stat-item h3 {
-            font-size: 1.7rem;
-            font-weight: 800;
-            color: #1E3C72;
-        }
-
-        .hero-image {
-            flex: 1;
-            background: radial-gradient(circle at 30% 20%, rgba(30,60,114,0.05), transparent);
-            padding: 20px;
-            text-align: center;
-        }
-
-        .hero-image img {
-            max-width: 100%;
-            width: 400px;
-            filter: drop-shadow(0 20px 25px -12px rgba(0,0,0,0.15));
-        }
-
-        /* services section */
-        .section {
-            padding: 80px 0;
-        }
-
-        .section-title {
-            text-align: center;
-            font-size: 2.3rem;
-            font-weight: 800;
-            margin-bottom: 16px;
-        }
-
-        .section-sub {
-            text-align: center;
-            color: #4a5b7a;
-            max-width: 650px;
-            margin: 0 auto 56px auto;
-            font-size: 1.1rem;
-        }
-
-        .services-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 32px;
-            justify-content: center;
-        }
-
-        .service-card {
-            background: white;
-            border-radius: 32px;
-            padding: 32px 28px;
-            flex: 1 1 280px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
-            border: 1px solid #eef2fa;
-            transition: all 0.3s ease;
-            text-align: center;
-        }
-
-        .service-card:hover {
-            transform: translateY(-8px);
-            border-color: #cddcf2;
-            box-shadow: 0 20px 35px -12px rgba(30,60,114,0.15);
-        }
-
-        .service-icon {
-            font-size: 3rem;
-            margin-bottom: 24px;
-            color: #2A5298;
-        }
-
-        .service-card h3 {
-            font-size: 1.7rem;
-            margin-bottom: 16px;
-            font-weight: 700;
-        }
-
-        .service-card p {
-            color: #4a5b7a;
-            margin-bottom: 24px;
-        }
-
-        .tech-stack {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
-            margin-top: 16px;
-        }
-
-        .tech-badge {
-            background: #f0f4fe;
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #1E3C72;
-        }
-
-        /* about / proses */
-        .process {
-            background: #F8FAFE;
-            border-radius: 48px;
-            padding: 56px 40px;
-            margin: 30px 0 40px;
-        }
-
-        .process-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
-            justify-content: space-between;
-            margin-top: 40px;
-        }
-
-        .process-step {
-            flex: 1;
-            min-width: 180px;
-            text-align: center;
-        }
-
-        .step-num {
-            background: white;
-            width: 56px;
-            height: 56px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 60px;
-            font-weight: 800;
-            font-size: 1.5rem;
-            margin: 0 auto 20px;
-            box-shadow: 0 6px 12px rgba(0,0,0,0.03);
-            border: 1px solid #e2e8f0;
-            color: #1E3C72;
-        }
-
-        /* portfolio showcase */
-        .portfolio-grid {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 28px;
-            justify-content: center;
-            margin: 40px 0 20px;
-        }
-
-        .portfolio-item {
-            background: #ffffff;
-            border-radius: 28px;
-            padding: 28px;
-            flex: 1 1 260px;
-            text-align: center;
-            border: 1px solid #eef2fa;
-            transition: 0.2s;
-        }
-
-        .portfolio-item i {
-            font-size: 2.8rem;
-            color: #2A5298;
-            margin-bottom: 18px;
-        }
-
-        /* CTA */
-        .cta-section {
-            background: linear-gradient(120deg, #101f33, #1E3C72);
-            border-radius: 48px;
-            padding: 64px 48px;
-            text-align: center;
-            color: white;
-            margin: 40px 0 60px;
-        }
-
-        .cta-section h2 {
-            font-size: 2rem;
-            margin-bottom: 16px;
-        }
-
-        .cta-section p {
-            margin-bottom: 32px;
-            opacity: 0.9;
-            max-width: 550px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .btn-white {
-            background: white;
-            color: #1E3C72;
-            border: none;
-            padding: 14px 38px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: 0.2s;
-        }
-
-        .btn-white:hover {
-            background: #f0f4ff;
-            transform: scale(1.02);
-        }
-
-        /* footer */
-        footer {
-            border-top: 1px solid #e9edf2;
-            padding: 48px 0 32px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 30px;
-        }
-
-        .footer-col p {
-            color: #4a5b7a;
-            max-width: 260px;
-            margin-top: 12px;
-        }
-
-        .social-icons a {
-            color: #2c3e66;
-            font-size: 1.4rem;
-            margin-right: 18px;
-            transition: 0.2s;
-        }
-
-        /* modal (kontak form) */
-        .modal {
-            display: none;
-            position: fixed;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(4px);
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-        }
-        .modal-content {
-            background: white;
-            max-width: 500px;
-            width: 90%;
-            border-radius: 36px;
-            padding: 32px;
-            position: relative;
-            animation: fadeUp 0.25s ease;
-        }
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px);}
-            to { opacity: 1; transform: translateY(0);}
-        }
-        .modal-content h3 {
-            font-size: 1.7rem;
-            margin-bottom: 20px;
-        }
-        .modal-content input, .modal-content textarea {
-            width: 100%;
-            padding: 14px 18px;
-            margin: 10px 0;
-            border: 1px solid #cfdfed;
-            border-radius: 32px;
-            font-family: inherit;
-        }
-        .modal-content button {
-            width: 100%;
-            margin-top: 12px;
-        }
-        .close-modal {
-            position: absolute;
-            top: 20px;
-            right: 24px;
-            font-size: 28px;
-            cursor: pointer;
-            color: #7b8ba3;
-        }
-        @media (max-width: 800px) {
-            .hero-content h1 { font-size: 2.4rem; }
-            .container { padding: 0 24px; }
-            .navbar { flex-direction: column; align-items: flex-start; }
-            .hero { flex-direction: column; }
-        }
-        .success-msg {
-            background: #dff0e0;
-            color: #1f6d2f;
-            padding: 10px;
-            border-radius: 60px;
-            text-align: center;
-            margin-top: 12px;
-        }
+        .zebra-table tr:nth-child(even) { background-color: #f4f4f4; }
     </style>
 </head>
-<body>
-
-<div class="container">
-    <!-- Navbar -->
-    <div class="navbar">
-        <div class="logo">Digital<span>Forge</span></div>
-        <div class="nav-links">
-            <a href="#layanan">Layanan</a>
-            <a href="#proses">Proses</a>
-            <a href="#portfolio">Portofolio</a>
-            <button class="btn-outline" id="openModalBtn">Konsultasi</button>
-        </div>
-    </div>
-
-    <!-- Hero section -->
-    <div class="hero">
-        <div class="hero-content">
-            <div class="hero-badge"><i class="fas fa-code"></i>  Pengembangan solusi end-to-end</div>
-            <h1>Software yang scalable, modern, & tepat sasaran</h1>
-            <p>Website canggih, Aplikasi Android native, hingga software Windows enterprise. Tim ahli siap wujudkan ide Anda jadi produk digital unggulan.</p>
-            <button class="btn-primary" id="heroCtaBtn">✨ Mulai Proyek Anda</button>
-            <div class="hero-stats">
-                <div class="stat-item"><h3>120+</h3><p>Proyek selesai</p></div>
-                <div class="stat-item"><h3>98%</h3><p>Klien puas</p></div>
-                <div class="stat-item"><h3>4.9</h3><p>Rating ★</p></div>
-            </div>
-        </div>
-        <div class="hero-image">
-            <!-- ilusrasi dev -->
-            <img src="https://placehold.co/500x400/EBF2FA/2A5298?text=Dev+Solutions&font=montserrat" alt="software development illustration" style="border-radius: 28px; max-width: 100%;">
-        </div>
-    </div>
-
-    <!-- Layanan -->
-    <div id="layanan" class="section">
-        <div class="section-title">Solusi Software Lengkap</div>
-        <div class="section-sub">Kami membangun teknologi yang membantu bisnis Anda tumbuh – lintas platform, tanpa kompromi.</div>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon"><i class="fas fa-globe"></i></div>
-                <h3>Website Development</h3>
-                <p>Landing page, sistem manajemen, e-commerce & PWA performa tinggi dengan teknologi terkini (React, Laravel, Node.js).</p>
-                <div class="tech-stack"><span class="tech-badge">React/Vue</span><span class="tech-badge">Laravel</span><span class="tech-badge">Node.js</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fab fa-android"></i></div>
-                <h3>Aplikasi Android</h3>
-                <p>Aplikasi native Kotlin & Jetpack Compose, atau multiplatform Flutter. UI/UX modern, performa optimal, dan siap rilis di Play Store.</p>
-                <div class="tech-stack"><span class="tech-badge">Kotlin</span><span class="tech-badge">Flutter</span><span class="tech-badge">Firebase</span></div>
-            </div>
-            <div class="service-card">
-                <div class="service-icon"><i class="fab fa-windows"></i></div>
-                <h3>Software Windows</h3>
-                <p>Aplikasi desktop enterprise, tool utility, hingga sistem ERP berbasis .NET / C#. Integrasi database lokal & cloud.</p>
-                <div class="tech-stack"><span class="tech-badge">.NET 8</span><span class="tech-badge">C#</span><span class="tech-badge">WPF / MAUI</span></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Proses pengembangan (How we work) -->
-    <div id="proses" class="process">
-        <div style="text-align: center;"><h2 style="font-size: 1.9rem;">Metodologi Terbukti</h2><p style="color:#2c3e66;">Dari konsepsi hingga maintenance — kami pandu tiap langkah</p></div>
-        <div class="process-grid">
-            <div class="process-step"><div class="step-num">1</div><h4>Analisis & Discovery</h4><p style="font-size:0.9rem">Memahami kebutuhan, riset pengguna, dan arsitektur solusi.</p></div>
-            <div class="process-step"><div class="step-num">2</div><h4>Desain & Prototype</h4><p style="font-size:0.9rem">Wireframe, UI/UX modern, prototyping interaktif.</p></div>
-            <div class="process-step"><div class="step-num">3</div><h4>Development Agile</h4><p style="font-size:0.9rem">Sprint mingguan, kode berkualitas, review berkala.</p></div>
-            <div class="process-step"><div class="step-num">4</div><h4>QA & Deployment</h4><p style="font-size:0.9rem">Testing menyeluruh, deployment, dan dukungan pasca rilis.</p></div>
-        </div>
-    </div>
-
-    <!-- Portofolio highlight -->
-    <div id="portfolio" class="section">
-        <div class="section-title">Karya Unggulan</div>
-        <div class="section-sub">Beberapa project yang telah membawa dampak nyata bagi klien kami</div>
-        <div class="portfolio-grid">
-            <div class="portfolio-item"><i class="fas fa-store"></i><h3>E-Commerce Hub</h3><p>Website full-featured + admin panel laravel & vue.js</p></div>
-            <div class="portfolio-item"><i class="fab fa-android"></i><h3>GoLaundry App</h3><p>Aplikasi Android realtime order tracking + midtrans</p></div>
-            <div class="portfolio-item"><i class="fas fa-chart-line"></i><h3>Analytics Desktop</h3><p>Software Windows untuk dashboard big data & reporting</p></div>
-            <div class="portfolio-item"><i class="fas fa-graduation-cap"></i><h3>LMS Platform</h3><p>Sistem manajemen pembelajaran (web & android)</p></div>
-        </div>
-    </div>
-
-    <!-- CTA Banner -->
-    <div class="cta-section">
-        <h2>Wujudkan ide digital Anda bersama kami</h2>
-        <p>Dapatkan konsultasi gratis & estimasi proyek tanpa kewajiban.</p>
-        <button class="btn-white" id="ctaBannerBtn">Hubungi tim ahli →</button>
-    </div>
-
-    <!-- Footer -->
-    <footer>
-        <div class="footer-col">
-            <div class="logo" style="font-size: 24px;">Digital<span>Forge</span></div>
-            <p>Membangun software bernilai tinggi untuk website, android, dan windows. Inovasi tanpa batas.</p>
-        </div>
-        <div class="footer-col">
-            <h4>Kontak</h4>
-            <p><i class="fas fa-envelope"></i> hello@digitalforge.id</p>
-            <p><i class="fas fa-phone-alt"></i> +62 812 3456 7890</p>
-            <div class="social-icons" style="margin-top: 16px;">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-github"></i></a>
-            </div>
-        </div>
-        <div class="footer-col">
-            <h4>Layanan</h4>
-            <p>Website Development</p>
-            <p>Android App Development</p>
-            <p>Windows Software</p>
-            <p>IT Konsultasi</p>
-        </div>
-    </footer>
+<body class="bg-background text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface border-b border-outline-variant flex justify-between items-center h-12 px-4 md:px-8 max-w-full mx-auto">
+<div class="text-xl font-bold text-on-surface tracking-tight">Carbon Dev Agency</div>
+<div class="hidden md:flex gap-8 items-center h-full">
+<a class="font-body text-sm font-semibold border-b-2 border-primary pb-1 text-primary hover:text-primary transition-colors" href="#services">Services</a>
+<a class="font-body text-sm font-normal text-secondary hover:text-primary transition-colors" href="#portfolio">Portfolio</a>
+<a class="font-body text-sm font-normal text-secondary hover:text-primary transition-colors" href="#about">About</a>
 </div>
-
-<!-- Modal Form -->
-<div id="contactModal" class="modal">
-    <div class="modal-content">
-        <span class="close-modal" id="closeModalBtn">&times;</span>
-        <h3><i class="fas fa-paper-plane"></i> Kirim permintaan</h3>
-        <p>Isi detail proyek Anda, tim kami akan merespon dalam 1x24 jam.</p>
-        <form id="contactForm">
-            <input type="text" id="name" placeholder="Nama lengkap" required>
-            <input type="email" id="email" placeholder="Email aktif" required>
-            <input type="text" id="projectType" placeholder="Jenis: Website / Android / Windows">
-            <textarea rows="3" id="message" placeholder="Ceritakan ide atau kebutuhan Anda..."></textarea>
-            <button type="submit" class="btn-primary" style="background:#1E3C72; width:100%">Kirim permintaan</button>
-            <div id="formFeedback"></div>
-        </form>
-    </div>
+<button class="bg-primary text-on-primary px-4 py-2 text-sm font-medium hover:bg-on-primary-fixed-variant transition-all active:opacity-80">
+            Get a Quote
+        </button>
+</nav>
+<main class="pt-12">
+<!-- Hero Section -->
+<section class="relative min-h-[819px] flex items-center overflow-hidden bg-surface-container-low border-b border-outline-variant">
+<div class="max-w-7xl mx-auto px-4 md:px-8 grid md:grid-cols-2 gap-12 items-center relative z-10">
+<div class="space-y-6">
+<h1 class="text-4xl md:text-6xl font-bold text-on-surface tracking-tight leading-tight">
+                        Solusi Software Enterprise untuk Masa Depan
+                    </h1>
+<p class="text-lg text-on-surface-variant font-light max-w-lg">
+                        Kami membangun aplikasi Web, Android, dan Windows berkualitas tinggi dengan presisi teknis untuk mendukung pertumbuhan bisnis Anda.
+                    </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-primary text-on-primary px-6 py-3 font-semibold text-base transition-all hover:shadow-lg active:scale-95">
+                            Mulai Proyek
+                        </button>
+<button class="border border-primary text-primary px-6 py-3 font-semibold text-base hover:bg-primary-container transition-all">
+                            Lihat Portofolio
+                        </button>
 </div>
-
+</div>
+<div class="hidden md:block">
+<div class="bg-surface p-2 shadow-xl border border-outline-variant relative">
+<img alt="Enterprise Software Development" class="w-full h-auto object-cover grayscale-[20%]" data-alt="A clean, professional workspace showing high-end enterprise software architecture diagrams on multiple screens. The lighting is cold and clinical, emphasizing a productive and precise tech environment. The color scheme is dominated by white, slate gray, and corporate blue accents, reflecting a modern, high-performance software development agency aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCLMZQRYTlow8wYPac3n8Gx3ctVX8Me2TF3u3Kdpxx7kZ1iEervrSzOq_5RrhUItQLTgISGTgniueOG7AIoCMIpItWteITInCFPQnh_k68WTj5WarO_GKOqVGYUbSg-V6oIk_Z0-cE-VlyGzQ_FFtDvLALlU4EVQ-GzaqNGCOsZEPkJfthip0V4kZB-HBZtIsvLIfgIOfepqi89oNc1f0rgoAg0jxxXvaR7Bvz84kFcps570anVhIWna76CEksLDlpDVMJWiflBKTA"/>
+<div class="absolute -bottom-6 -left-6 bg-primary text-white p-6 shadow-2xl">
+<span class="text-3xl font-bold block">100+</span>
+<span class="text-xs uppercase tracking-widest font-semibold">Proyek Selesai</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Decorative Pattern -->
+<div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: radial-gradient(#0f62fe 1px, transparent 0); background-size: 32px 32px;"></div>
+</section>
+<!-- Services Section -->
+<section class="py-24 bg-surface" id="services">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="mb-16">
+<h2 class="text-sm font-bold text-primary tracking-[0.2em] uppercase mb-4">Layanan Kami</h2>
+<h3 class="text-3xl font-semibold text-on-surface">Keahlian Teknis Tanpa Kompromi</h3>
+</div>
+<div class="grid md:grid-cols-3 gap-0 border border-outline-variant">
+<!-- Web Development -->
+<div class="p-8 border-b md:border-b-0 md:border-r border-outline-variant hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="language">language</span>
+<h4 class="text-xl font-bold mb-4">Pengembangan Web</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Aplikasi web responsif, aman, dan berperforma tinggi menggunakan teknologi modern untuk skalabilitas bisnis global.</p>
+<a class="text-primary font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#">Pelajari lebih lanjut <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<!-- Mobile Development -->
+<div class="p-8 border-b md:border-b-0 md:border-r border-outline-variant hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="smartphone">smartphone</span>
+<h4 class="text-xl font-bold mb-4">Aplikasi Mobile (Android)</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Solusi mobile native dan hybrid yang dioptimalkan untuk pengalaman pengguna terbaik di ekosistem Android.</p>
+<a class="text-primary font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#">Pelajari lebih lanjut <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+<!-- Desktop Development -->
+<div class="p-8 hover:bg-surface-container transition-colors group">
+<span class="material-symbols-outlined text-4xl text-primary mb-6" data-icon="desktop_windows">desktop_windows</span>
+<h4 class="text-xl font-bold mb-4">Software Desktop (Windows)</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Software desktop enterprise yang tangguh dengan integrasi sistem operasi Windows yang mendalam dan efisien.</p>
+<a class="text-primary font-semibold text-sm flex items-center gap-2 group-hover:underline" href="#">Pelajari lebih lanjut <span class="material-symbols-outlined text-sm">arrow_forward</span></a>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Section (Bento Grid) -->
+<section class="py-24 bg-surface-container">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="grid grid-cols-1 md:grid-cols-4 md:grid-rows-2 gap-4">
+<div class="md:col-span-2 md:row-span-2 bg-on-surface p-10 text-surface flex flex-col justify-end">
+<span class="material-symbols-outlined text-primary text-5xl mb-8" data-icon="verified_user">verified_user</span>
+<h3 class="text-3xl font-bold mb-4">Keamanan Data</h3>
+<p class="font-light opacity-80">Implementasi standar enkripsi enterprise dan protokol keamanan berlapis untuk melindungi aset digital paling berharga milik perusahaan Anda.</p>
+</div>
+<div class="md:col-span-2 bg-surface p-10 border border-outline-variant flex flex-col justify-center">
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-primary text-4xl" data-icon="trending_up">trending_up</span>
+<div>
+<h3 class="text-xl font-bold mb-2">Skalabilitas</h3>
+<p class="text-on-surface-variant text-sm">Arsitektur cloud-native yang dirancang untuk tumbuh seiring dengan bertambahnya basis pengguna dan beban kerja sistem Anda.</p>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 bg-primary p-10 text-on-primary flex flex-col justify-center">
+<div class="flex items-start gap-6">
+<span class="material-symbols-outlined text-white text-4xl" data-icon="ads_click">ads_click</span>
+<div>
+<h3 class="text-xl font-bold mb-2">Desain User-Centric</h3>
+<p class="text-white opacity-90 text-sm">Prioritas pada kemudahan penggunaan dan produktivitas melalui riset UX mendalam dan interface yang intuitif bagi pengguna profesional.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio Section -->
+<section class="py-24 bg-surface" id="portfolio">
+<div class="max-w-7xl mx-auto px-4 md:px-8">
+<div class="flex justify-between items-end mb-12">
+<div>
+<h2 class="text-sm font-bold text-primary tracking-[0.2em] uppercase mb-4">Portofolio</h2>
+<h3 class="text-3xl font-semibold text-on-surface">Proyek Unggulan Kami</h3>
+</div>
+<button class="hidden md:flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-on-surface hover:text-primary transition-colors">
+                        Lihat Semua <span class="material-symbols-outlined">east</span>
+</button>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<!-- Project 1 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden bg-surface-container mb-4 aspect-video border border-outline-variant">
+<img alt="Dashboard Enterprise" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="A sophisticated web dashboard interface showing complex financial data and real-time analytics. The UI features clean IBM Plex Sans typography, sharp edges, and a predominantly light mode aesthetic with deep corporate blue accents. The lighting is bright and even, suggesting a professional data-dense enterprise environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBCpBTDhF5QGcnZz6N_7COyeEmpCZh-q572sOdtHB4VcGN9QPaVpOaVZOQBpvoApPO1XHjxBYEPlW5orT0ntFZzr2HME6UKONhdfwiQZs4iiv3_C93HpY8JgopXBJ0eyhkOygTy2yaF7JMxaF-lUQtxvpKYDviT1Hl9icnqALxraTgMbbDHl3reBe36uBLnf3tB5ZTou_7t-joap67gzaUWdTJmzfJK3Go4z146CSPn4elsmOkXKhv3fB_yRkGVSJULw0_-zD695A"/>
+</div>
+<h4 class="text-lg font-bold">FinTrack Global</h4>
+<p class="text-sm text-secondary">Aplikasi Web - Analitik Keuangan</p>
+</div>
+<!-- Project 2 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden bg-surface-container mb-4 aspect-video border border-outline-variant">
+<img alt="Logistics App" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="A sleek Android mobile application for logistics management shown on a high-end smartphone. The app interface uses a systematic layout with clear hierarchy and functional icons. The image is shot in a high-contrast style with soft natural light highlighting the device's edge, within a minimalist tech office setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxbFQZKjAa5JKPFV-cF2bQzjj8t5YiD6aIyHsfaH3dKgDSKhJI0vPYQ9pQPsGloIKug1_vQrBnwHQMNc3YmZopnl9eg0FvSRzHSYv6Qh2y_qDSY_qYK22eTEhZ2xc7oEOIUHhWJtojaFlqna244PdXbnw1i1PozlrdFdsNKDjvlU3KhKBwCmoppKWS54CZBzU20VEtiGz6yBx9IzY5EoC_eIODp9UyxOi6W44aE-1_qFuRDSY83u9FVNcduGTrJCBRZ9dvbBUxLvU"/>
+</div>
+<h4 class="text-lg font-bold">LogiShift Mobile</h4>
+<p class="text-sm text-secondary">Aplikasi Android - Manajemen Logistik</p>
+</div>
+<!-- Project 3 -->
+<div class="group cursor-pointer">
+<div class="overflow-hidden bg-surface-container mb-4 aspect-video border border-outline-variant">
+<img alt="Desktop ERP" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 scale-100 group-hover:scale-105" data-alt="A professional Windows desktop software application being used on a large curved monitor. The screen displays a complex industrial monitoring system with dark mode elements and high-contrast green and blue indicators. The environment is a clean, modern workstation with professional equipment and soft ambient lighting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeSqzC6jbxJ1tqxPKJOXhI3E8oOA5OzKklVOUIdnX0ihrmaNdIIsCyhtfEOm4LUeuD1O2K9CgqS9yOmWHoeZVl_P0Y8bSqHuA_WT8xdMKMOLPty9XRFXcgklp4GWrYl1gNzdI0YGanAb6uGAcHIIuIziZblYKe1mgBGug38NCBejG7Ucpt1-mxfJi4mR0ZVXsPfw3eBHyHMUM8IFkv81V1by7gC3yYAREmyv0UCCg8o75jN1HSYUd0KgJVYvBUHNK4lOl13ra9KSQ"/>
+</div>
+<h4 class="text-lg font-bold">ERP Core System</h4>
+<p class="text-sm text-secondary">Software Windows - Manajemen Industri</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-24 bg-surface-container-high border-t border-outline-variant" id="contact">
+<div class="max-w-3xl mx-auto px-4 md:px-8">
+<div class="text-center mb-12">
+<h2 class="text-3xl font-bold mb-4">Mulai Konsultasi Proyek</h2>
+<p class="text-on-surface-variant font-light">Diskusikan kebutuhan teknis Anda dengan tim ahli kami untuk solusi yang tepat sasaran.</p>
+</div>
+<form class="bg-surface p-8 shadow-sm space-y-6">
+<div class="grid md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary">Nama Lengkap</label>
+<input class="w-full bg-surface-container border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-3 transition-colors" placeholder="Contoh: Budi Santoso" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary">Email Bisnis</label>
+<input class="w-full bg-surface-container border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-3 transition-colors" placeholder="email@perusahaan.com" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-secondary">Deskripsi Proyek</label>
+<textarea class="w-full bg-surface-container border-0 border-b-2 border-outline-variant focus:border-primary focus:ring-0 text-sm py-3 transition-colors resize-none" placeholder="Ceritakan sedikit tentang proyek yang ingin Anda bangun..." rows="4"></textarea>
+</div>
+<button class="w-full bg-primary text-on-primary py-4 font-bold uppercase tracking-widest text-sm hover:bg-on-primary-fixed-variant transition-all" type="submit">
+                        Kirim Pesan
+                    </button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container w-full py-12 border-t border-outline-variant">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-4 md:px-8 max-w-7xl mx-auto">
+<div class="space-y-4">
+<div class="text-lg font-bold text-on-surface">Carbon Dev Agency</div>
+<p class="text-secondary font-body text-xs font-normal leading-relaxed">
+                    Partner strategis Anda dalam transformasi digital enterprise melalui engineering software yang presisi dan inovatif.
+                </p>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-on-surface font-medium text-xs uppercase tracking-widest mb-2">Navigasi</span>
+<a class="text-secondary font-body text-xs hover:text-primary underline transition-all" href="#services">Services</a>
+<a class="text-secondary font-body text-xs hover:text-primary underline transition-all" href="#portfolio">Portfolio</a>
+<a class="text-secondary font-body text-xs hover:text-primary underline transition-all" href="#about">About</a>
+</div>
+<div class="flex flex-col gap-3">
+<span class="text-on-surface font-medium text-xs uppercase tracking-widest mb-2">Legal</span>
+<a class="text-secondary font-body text-xs hover:text-primary underline transition-all" href="#">Privacy Policy</a>
+<a class="text-secondary font-body text-xs hover:text-primary underline transition-all" href="#">Terms of Service</a>
+<p class="text-secondary font-body text-xs pt-4">© 2024 Carbon Dev Agency. All rights reserved.</p>
+</div>
+</div>
+</footer>
 <script>
-    // Modal elements
-    const modal = document.getElementById('contactModal');
-    const openBtns = document.querySelectorAll('#openModalBtn, #heroCtaBtn, #ctaBannerBtn');
-    const closeBtn = document.getElementById('closeModalBtn');
-
-    function openModal() {
-        modal.style.display = 'flex';
-    }
-    function closeModalFunc() {
-        modal.style.display = 'none';
-        const feedbackDiv = document.getElementById('formFeedback');
-        if(feedbackDiv) feedbackDiv.innerHTML = '';
-        document.getElementById('contactForm')?.reset();
-    }
-
-    openBtns.forEach(btn => {
-        btn.addEventListener('click', openModal);
-    });
-    closeBtn.addEventListener('click', closeModalFunc);
-    window.addEventListener('click', (e) => {
-        if(e.target === modal) closeModalFunc();
-    });
-
-    // handle form submission (simulasi kirim)
-    const contactForm = document.getElementById('contactForm');
-    const feedbackDiv = document.getElementById('formFeedback');
-
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const projectType = document.getElementById('projectType').value;
-        const message = document.getElementById('message').value;
-
-        if(!name || !email) {
-            feedbackDiv.innerHTML = '<div class="success-msg" style="background:#ffe6e5;color:#b91c1c;">Mohon isi nama dan email yang valid.</div>';
-            return;
-        }
-        if(!email.includes('@')) {
-            feedbackDiv.innerHTML = '<div class="success-msg" style="background:#ffe6e5;color:#b91c1c;">Email tidak valid.</div>';
-            return;
-        }
-
-        // simulasi sukses kirim (bisa diintegrasi ke API backend)
-        feedbackDiv.innerHTML = '<div class="success-msg"><i class="fas fa-check-circle"></i> Terima kasih! Tim kami akan menghubungi Anda segera.</div>';
-        contactForm.reset();
-
-        setTimeout(() => {
-            if(modal.style.display === 'flex') closeModalFunc();
-        }, 2200);
-    });
-
-    // Smooth scroll for anchor links
-    document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElem = document.querySelector(targetId);
-            if(targetElem) {
-                targetElem.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
+        // Smooth scroll implementation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
         });
-    });
-    // Tambahkan event untuk logo atau konsistensi
-    const logoLink = document.querySelector('.logo');
-    if(logoLink) {
-        logoLink.style.cursor = 'pointer';
-        logoLink.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    }
-</script>
-</body>
-</html>
+
+        // Simple animation on scroll
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(el);
+        });
+    </script>
+</body></html>
